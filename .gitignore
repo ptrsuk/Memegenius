@@ -1,0 +1,23 @@
+node_modules
+.env
+.env.local
+.DS_Store
+dist
+/apps/web/.next
+/apps/web/out
+/apps/web/node_modules
+/apps/server/node_modules
+/packages/shared/dist
+npm-debug.log*
+**/coverage
+# Database files
+**/data/
+*.db
+*.db-shm
+*.db-wal
+
+# Uploaded media (user-generated content)
+apps/server/uploads/
+
+# internal ai / audit docs
+SECURITY_AUDIT.md

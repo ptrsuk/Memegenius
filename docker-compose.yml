@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/server/Dockerfile
+    env_file: ./apps/server/.env.production
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./apps/server/data:/app/data
+      - ./apps/server/uploads:/app/uploads
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    env_file: ./apps/web/.env.production
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    restart: unless-stopped

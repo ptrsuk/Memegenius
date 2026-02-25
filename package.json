@@ -1,0 +1,34 @@
+{
+  "name": "memegenius",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multiplayer meme caption party game",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://example.com/memegenius.git"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm:dev:shared\" \"npm:dev:web\" \"npm:dev:server\"",
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev:server": "npm --workspace apps/server run dev",
+    "dev:shared": "npm --workspace packages/shared run watch",
+    "build": "npm run build:shared && npm run build:web && npm run build:server",
+    "build:shared": "npm --workspace packages/shared run build",
+    "build:web": "npm --workspace apps/web run build",
+    "build:server": "npm --workspace apps/server run build",
+    "lint": "npm run lint:web && npm run lint:server",
+    "lint:web": "npm --workspace apps/web run lint",
+    "lint:server": "npm --workspace apps/server run lint",
+    "format": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.2",
+    "concurrently": "^8.2.2",
+    "typescript": "^5.6.3"
+  }
+}
